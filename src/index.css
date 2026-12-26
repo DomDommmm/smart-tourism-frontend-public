@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: 248 250 252;
+    --color-surface: 255 255 255;
+    --color-fg: 15 23 42;
+    --color-primary: 37 99 235;
+    --color-secondary: 16 185 129;
+    --color-accent: 245 158 11;
+    --color-danger: 239 68 68;
+    --color-slate-50: 248 250 252;
+    --color-slate-100: 241 245 249;
+    --color-slate-200: 226 232 240;
+    --color-slate-300: 203 213 225;
+    --color-slate-400: 148 163 184;
+    --color-slate-500: 100 116 139;
+    --color-slate-600: 71 85 105;
+    --color-slate-700: 51 65 85;
+    --color-slate-800: 30 41 59;
+    --color-slate-900: 15 23 42;
+  }
+
+  .dark {
+    --color-bg: 0 0 0;
+    --color-surface: 10 10 10;
+    --color-fg: 241 245 249;
+    --color-primary: 96 165 250;
+    --color-secondary: 52 211 153;
+    --color-accent: 251 191 36;
+    --color-danger: 248 113 113;
+    --color-slate-50: 30 41 59;
+    --color-slate-100: 51 65 85;
+    --color-slate-200: 71 85 105;
+    --color-slate-300: 100 116 139;
+    --color-slate-400: 148 163 184;
+    --color-slate-500: 203 213 225;
+    --color-slate-600: 226 232 240;
+    --color-slate-700: 241 245 249;
+    --color-slate-800: 248 250 252;
+    --color-slate-900: 255 255 255;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-light-bg text-dark-bg font-sans;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-surface/70 backdrop-blur-md border border-white/20;
+  }
+  
+  .glass-dark {
+    @apply bg-dark-bg/70 backdrop-blur-md border border-white/10;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-primary text-white rounded-xl font-semibold transition-all duration-300 hover:bg-blue-700 hover:shadow-lg hover:shadow-primary/30 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-surface text-dark-bg border border-slate-200 rounded-xl font-semibold transition-all duration-300 hover:bg-slate-50 hover:shadow-md active:scale-95;
+  }
+
+  .card-premium {
+    @apply bg-surface rounded-2xl shadow-soft hover:shadow-premium transition-all duration-500 border border-slate-100;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary font-bold;
+  }
+
+  .nav-link {
+    @apply text-slate-600 hover:text-primary font-medium transition-colors duration-200;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
+
+.animated-gradient {
+  background: linear-gradient(-45deg, #2563EB, #10B981, #F59E0B, #2563EB);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
